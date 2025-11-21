@@ -205,7 +205,8 @@ async def get_chart_prompt_timeframe(ticker: str, interval: str, ctx: Context):
     )
 
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the TradingView Chart MCP Server."""
     if os.getenv("MCP_DEBUG_STARTUP", "false").lower() == "true":
         logger.info("🚀 Starting TradingView Chart Image MCP Server...")
         logger.info(f"⚙️ Configuration:")
@@ -223,3 +224,6 @@ if __name__ == "__main__":
         mcp_server.run(transport="streamable-http")
     else:
         mcp_server.run(transport="stdio")
+
+if __name__ == "__main__":
+    main()
